@@ -1,0 +1,319 @@
+{
+  "info": {
+    "title": "HackMD OpenAPI",
+    "version": "1.0.0",
+    "description": "HackMD OpenAPI",
+    "license": {
+      "name": "UNLICENSED"
+    },
+    "contact": {
+      "name": "HackMD Team",
+      "email": "support@hackmd.io"
+    }
+  },
+  "paths": {
+    "/notes": {
+      "get": {
+        "operationId": "ListNotes",
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NoteType"
+                  },
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "List all notes for the current user",
+        "tags": [
+          "User Notes"
+        ],
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": []
+      },
+      "post": {
+        "operationId": "CreateNote",
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "description": "Create a new note for the current user",
+        "tags": [
+          "User Notes"
+        ],
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "description": "The note content or a JSON object with note properties.",
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "parentFolderId": {
+                        "type": "string"
+                      },
+                      "permalink": {
+                        "type": "string"
+                      },
+                      "noteFeatures": {
+                        "$ref": "#/components/schemas/Partial_NoteFeatureValidPermissionRecordType_"
+                      },
+                      "suggestEditPermission": {
+                        "$ref": "#/components/schemas/SuggestEditPermissionType"
+                      },
+                      "commentPermission": {
+                        "$ref": "#/components/schemas/CommentPermissionType"
+                      },
+                      "writePermission": {
+                        "$ref": "#/components/schemas/NotePermissionRole"
+                      },
+                      "readPermission": {
+                        "$ref": "#/components/schemas/NotePermissionRole"
+                      },
+                      "content": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "tags": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "description": "The note content or a JSON object with note properties."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notes/{noteId}": {
+      "get": {
+        "operationId": "GetNote",
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "description": "Get a single note for the current user (or team note if accessible)",
+        "tags": [
+          "User Notes"
+        ],
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "description": "The ID of the note to retrieve.",
+            "in": "path",
+            "name": "noteId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "DeleteNote",
+        "responses": {
+          "204": {
+            "description": "No content"
+          }
+        },
+        "description": "Delete a note for the current user",
+        "tags": [
+          "User Notes"
+        ],
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "description": "The ID of the note to delete.",
+            "in": "path",
+            "name": "noteId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateNote",
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "description": "Update a note's content or permissions for the current user",
+        "tags": [
+          "User Notes"
+        ],
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "description": "The properties to update on the note.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "parentFolderId": {
+                    "type": "string"
+                  },
+                  "permalink": {
+                    "type": "string"
+                  },
+                  "writePermission": {
+                    "$ref": "#/components/schemas/NotePermissionRole"
+                  },
+                  "readPermission": {
+                    "$ref": "#/components/schemas/NotePermissionRole"
+                  },
+                  "content": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "tags": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "description": "The properties to update on the note."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "GetCurrentUser",
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          }
+        },
+        "description": "Get the current user's profile",
+        "tags": [
+          "Profile"
+        ],
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": []
+      }
+    },
+    "/history": {
+      "get": {
+        "operationId": "GetHistory",
+        "responses": {
+          "200": {
+            "description": "Ok",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {},
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "description": "Get note history for the current user",
+        "tags": [
+          "History"
+        ],
+        "security": [
+          {
+            "token": []
+          }
+        ],
+        "parameters": [
+          {
+            "description": "The maximum number of history items to return.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "format": "double",
+              "type": "number"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
